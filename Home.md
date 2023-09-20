@@ -44,4 +44,3 @@ export class ExampleComponent {
     this.valueForKey2 = myEnumMap.get('Key2');
   }
 }
-〒271-0053 千葉県松戸市中根115-6 UR都市機構プロムナード北松戸4号棟204室
