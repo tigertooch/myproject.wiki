@@ -602,7 +602,6 @@ public class Test {
                         customBean2.setListTest(testListNew);
                         CustomBean2new.add(customBean2);
                     }
-//                    bean.setTestList(tests);
                     bean.setCustomBean2List(CustomBean2new);
                     for(CustomBean2 customBean2:customBeans2){
                         System.out.println("-----------"+customBean2.toString());
@@ -615,6 +614,4 @@ public class Test {
             System.out.println(customBean.toString());
         }
     }
-
-
 }
