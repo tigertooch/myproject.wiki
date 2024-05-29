@@ -2,19 +2,27 @@ Function FormatJson(json As String) As String
     Dim formattedJson As String
     Dim indent As String
     Dim inQuotes As Boolean
+    Dim inEscape As Boolean
     Dim char As String
-    Dim nextChar As String
     Dim i As Integer
-
+    
     formattedJson = ""
     indent = ""
     inQuotes = False
-
+    inEscape = False
+    
     For i = 1 To Len(json)
         char = Mid(json, i, 1)
         
-        ' Toggle inQuotes if this character is a quote and the previous character is not an escape character
-        If char = """" And (i = 1 Or Mid(json, i - 1, 1) <> "\") Then
+        ' Handle escaping within quotes
+        If inQuotes And char = "\" Then
+            inEscape = Not inEscape
+        Else
+            inEscape = False
+        End If
+        
+        ' Toggle the inQuotes flag if this character is a quote and it is not escaped
+        If char = """" And Not inEscape Then
             inQuotes = Not inQuotes
         End If
         
@@ -39,6 +47,6 @@ Function FormatJson(json As String) As String
             formattedJson = formattedJson & char
         End If
     Next i
-
+    
     FormatJson = formattedJson
 End Function
